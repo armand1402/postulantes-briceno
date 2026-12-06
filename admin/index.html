@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Postulantes CEPRUNSA 2027</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%2300894a%22/%3E%3Crect%20x%3D%2219%22%20y%3D%2234%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%222%22%20fill%3D%22%23ffd23f%22/%3E%3Crect%20x%3D%2229%22%20y%3D%2226%22%20width%3D%226%22%20height%3D%2220%22%20rx%3D%222%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2239%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%2228%22%20rx%3D%222%22%20fill%3D%22%239be8c1%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Inter+Tight:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00894a;--d:#0a4d2e;--ye:#ffd23f;--mi:#9be8c1;--ink:#06281a;--bg:#f4f8f5;--card:#fff;--mut:#5b7466;--line:#e2ece6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font:italic 600 clamp(22px,3vw,30px)/1.1 Fraunces,serif}
+header small{display:block;font:600 13px "Inter Tight";opacity:.85;margin-top:4px}
+.per{display:flex;gap:6px;flex-wrap:wrap}
+.per button,.btn{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid #ffffff66;background:none;color:#fff;font:700 14px "Inter Tight";cursor:pointer}
+.per button[aria-pressed=true]{background:var(--ye);border-color:var(--ye);color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.k{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.k b{display:block;font:900 34px/1 "Inter Tight";letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;font-weight:700;color:var(--mut)}
+.k.hl{background:var(--d);color:#fff;border-color:var(--d)}.k.hl span{color:#cfe9da}
+.k.ye{background:var(--ye);border-color:var(--ye)}.k.ye span{color:var(--ink);opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.box{background:var(--card);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.box h2{margin:0 0 12px;font:800 16px "Inter Tight"}
+.box h2 small{font-weight:600;color:var(--mut);font-size:13px}
+.wide{grid-column:1/-1}
+.bars{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.br .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.br .v{font-weight:800;font-variant-numeric:tabular-nums}
+.br .b{grid-column:1/-1;height:9px;border-radius:9px;background:#edf3ef;overflow:hidden}
+.br .b i{display:block;height:100%;background:var(--g);border-radius:9px}
+.days{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:10px;overflow-x:auto}
+.day{flex:1 0 22px;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.day .col{width:100%;max-width:34px;background:var(--mi);border-radius:6px 6px 2px 2px;position:relative}
+.day .col i{position:absolute;inset:auto 0 0;background:var(--g);border-radius:6px 6px 2px 2px}
+.day small{font-size:11px;color:var(--mut);white-space:nowrap}
+.day b{font-size:11px}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:110px}
+.hours div{background:var(--g);border-radius:3px 3px 0 0;min-height:2px}
+.hl24{display:grid;grid-template-columns:repeat(24,1fr);font-size:10px;color:var(--mut);text-align:center;margin-top:4px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:700}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800}
+.pill.w{background:#25d366;color:#06281a}.pill.c{background:var(--ye)}
+.empty{color:var(--mut);font-size:14px}
+.login{max-width:360px;margin:12vh auto;background:#fff;border-radius:22px;padding:26px;border:1px solid var(--line);text-align:center}
+.login h1{font:italic 600 26px Fraunces,serif;margin:0 0 6px;color:var(--g)}
+.login input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 14px;font:16px "Inter Tight";margin:14px 0 10px}
+.login button{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--g);color:#fff;font:800 16px "Inter Tight";cursor:pointer}
+.err{color:#c0392b;font-weight:700;font-size:14px;min-height:20px}
+.foot{font-size:12px;color:var(--mut);margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.k b{font-size:28px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const U="https://qvmsalzjprxoogfpejit.supabase.co/rest/v1/rpc/po_admin",K="sb_publishable_e-XujJigt0zQm0DQj-OKDA__7uTxF94";
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const fmt=n=>Number(n||0).toLocaleString("es-PE");
+let clave="";try{clave=sessionStorage.getItem("po_clave")||""}catch(e){}
+let dias=7;
+const PER=[[1,"Hoy"],[7,"7 días"],[30,"30 días"],[0,"Todo"]];
+async function cargar(){const r=await fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({clave,dias})});
+ if(!r.ok)throw new Error(r.status);return r.json()}
+function login(msg=""){app.innerHTML=`<form class="login" id="f"><h1>Panel de postulantes</h1><div style="color:var(--mut);font-size:14px">postulantes.academiabriceno.app</div>
+ <input id="c" type="password" placeholder="Clave" autocomplete="current-password" aria-label="Clave"><div class="err">${esc(msg)}</div><button>Entrar</button></form>`;
+ document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();clave=document.getElementById("c").value;try{await cargar();try{sessionStorage.setItem("po_clave",clave)}catch(e){}render()}catch(err){login("Clave incorrecta")}})}
+const bars=(arr,lab=x=>x.k,val=x=>x.n,extra=()=> "")=>{if(!arr.length)return`<p class="empty">Aún no hay datos en este periodo.</p>`;const m=Math.max(...arr.map(val),1);
+ return`<div class="bars">${arr.map(x=>`<div class="br"><span class="t" title="${esc(lab(x))}">${esc(lab(x))}</span><span class="v">${fmt(val(x))}${extra(x)}</span><span class="b"><i style="width:${(val(x)/m*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`};
+const obj=o=>Object.entries(o||{}).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
+async function render(){let d;try{d=await cargar()}catch(e){return login(clave?"Clave incorrecta o sin conexión":"")}
+ const t=d.totales||{},conv=t.personas?(t.personas_whatsapp/t.personas*100).toFixed(1)+" %":"—";
+ const pd=d.por_dia||[],mx=Math.max(1,...pd.map(x=>x.personas));
+ const ph=d.por_hora||{},mh=Math.max(1,...Object.values(ph));
+ app.innerHTML=`<header><div><h1>Panel · Postulantes CEPRUNSA 2027</h1><small>postulantes.academiabriceno.app · horario de Lima</small></div>
+ <div class="per">${PER.map(([v,l])=>`<button data-d="${v}" aria-pressed="${v===dias}">${l}</button>`).join("")}<button class="btn" id="upd">Actualizar</button><button class="btn" id="out">Salir</button></div></header>
+ <main>
+ <div class="kpis">
+  <div class="k hl"><span>Personas</span><b>${fmt(t.personas)}</b></div>
+  <div class="k"><span>Visitas</span><b>${fmt(t.visitas)}</b></div>
+  <div class="k"><span>Llegaron al ranking</span><b>${fmt(t.ranking)}</b></div>
+  <div class="k"><span>Carreras abiertas</span><b>${fmt(t.carreras)}</b></div>
+  <div class="k ye"><span>Clics a WhatsApp</span><b>${fmt(t.whatsapp)}</b></div>
+  <div class="k"><span>% que escribió por WhatsApp</span><b>${conv}</b></div>
+  <div class="k"><span>Veces compartido</span><b>${fmt(t.compartir)}</b></div>
+ </div>
+ <div class="grid">
+  <div class="box wide"><h2>Personas por día <small>· verde oscuro: clics a WhatsApp</small></h2>
+   ${pd.length?`<div class="days">${pd.map(x=>`<div class="day"><b>${x.personas}</b><div class="col" style="height:${(x.personas/mx*130).toFixed(0)}px"><i style="height:${(Math.min(x.whatsapp,x.personas)/mx*130).toFixed(0)}px"></i></div><small>${esc(String(x.d).slice(8,10)+"/"+String(x.d).slice(5,7))}</small></div>`).join("")}</div>
+   <div class="leg"><span><i style="background:var(--mi)"></i>Personas</span><span><i style="background:var(--g)"></i>Clics a WhatsApp</span></div>`:`<p class="empty">Aún no hay datos en este periodo.</p>`}</div>
+  <div class="box"><h2>Carreras más consultadas</h2>${bars((d.carreras||[]).slice(0,15),x=>x.k,x=>x.n,x=>` <small style="color:var(--mut);font-weight:600">· ${fmt(x.p)} pers.</small>`)}</div>
+  <div class="box"><h2>Especialidades más consultadas</h2>${bars(d.especialidades||[])}</div>
+  <div class="box"><h2>¿De dónde llegan? <small>· personas</small></h2>${bars(obj(d.fuentes))}</div>
+  <div class="box"><h2>¿De dónde vienen los que escriben? <small>· clics a WhatsApp</small></h2>${bars(obj(d.fuentes_whatsapp))}</div>
+  <div class="box"><h2>Dispositivo</h2>${bars(obj(d.dispositivos))}<h2 style="margin-top:16px">Sistema</h2>${bars(obj(d.so))}</div>
+  <div class="box"><h2>Carreras más compartidas</h2>${bars(d.compartidas||[])}</div>
+  <div class="box wide"><h2>Visitas por hora del día</h2><div class="hours">${Array.from({length:24},(_,h)=>`<div title="${h}:00 · ${ph[h]||0}" style="height:${((ph[h]||0)/mh*100).toFixed(0)}%"></div>`).join("")}</div><div class="hl24">${Array.from({length:24},(_,h)=>`<span>${h%3===0?h:""}</span>`).join("")}</div></div>
+  <div class="box wide"><h2>Últimos clics a WhatsApp y compartidos</h2>${(d.ultimos||[]).length?`<table><thead><tr><th>Fecha</th><th>Acción</th><th>Carrera</th><th>Llegó desde</th><th>Disp.</th></tr></thead><tbody>${d.ultimos.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.e==="whatsapp"?'<span class="pill w">WhatsApp</span>':'<span class="pill c">Compartió</span>'}</td><td>${esc(x.c||"—")}</td><td>${esc(x.f||"directo")}</td><td>${esc(x.d||"")}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Aún no hay clics en este periodo.</p>`}</div>
+ </div>
+ <p class="foot">Una "persona" es un mismo celular o computadora. Los datos se registran desde el 5 de diciembre de 2026.</p>
+ </main>`;
+ app.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{dias=+b.dataset.d;render()}));
+ document.getElementById("upd").addEventListener("click",render);
+ document.getElementById("out").addEventListener("click",()=>{clave="";try{sessionStorage.removeItem("po_clave")}catch(e){}login()})}
+clave?render():login();
+}
+</script>
+</body>
+</html>
