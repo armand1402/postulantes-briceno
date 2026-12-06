@@ -57,6 +57,20 @@ th{font-size:12px;color:var(--mut);font-weight:700}
 .login button{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--g);color:#fff;font:800 16px "Inter Tight";cursor:pointer}
 .err{color:#c0392b;font-weight:700;font-size:14px;min-height:20px}
 .foot{font-size:12px;color:var(--mut);margin-top:18px}
+.fun{display:grid;gap:10px}
+.fs{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
+.fs .bb{height:30px;background:#edf3ef;border-radius:8px;overflow:hidden}.fs .bb i{display:block;height:100%;background:var(--g);border-radius:8px}
+.fs:last-child .bb i{background:#25d366}
+.fs b{font-variant-numeric:tabular-nums}.fs small{color:var(--mut);font-weight:600}
+.drop{font-size:12px;color:#c0392b;font-weight:700;padding-left:182px;margin:-6px 0 -2px}
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--mut)}
+.heat i{aspect-ratio:1;border-radius:4px;background:#edf3ef}
+.heat span{display:flex;align-items:center}.heat em{font-style:normal;text-align:center}
+.tg{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.tg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:2px 10px;font:700 12px "Inter Tight";cursor:pointer}.tg button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.tip{font-size:13px;color:var(--mut);background:#f4f8f5;border-radius:12px;padding:10px 12px;margin-top:10px}.tip code{font-size:12px;word-break:break-all;color:var(--ink)}
+.no{color:#c0392b;font-size:11px;font-weight:800;margin-left:6px}
+.tw{overflow-x:auto}
+@media(max-width:760px){.fs{grid-template-columns:110px minmax(0,1fr) 92px}.drop{padding-left:122px}.heat{gap:2px}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.k b{font-size:28px}}
 </style>
 </head>
@@ -79,7 +93,21 @@ function login(msg=""){app.innerHTML=`<form class="login" id="f"><h1>Panel de po
 const bars=(arr,lab=x=>x.k,val=x=>x.n,extra=()=> "")=>{if(!arr.length)return`<p class="empty">Aún no hay datos en este periodo.</p>`;const m=Math.max(...arr.map(val),1);
  return`<div class="bars">${arr.map(x=>`<div class="br"><span class="t" title="${esc(lab(x))}">${esc(lab(x))}</span><span class="v">${fmt(val(x))}${extra(x)}</span><span class="b"><i style="width:${(val(x)/m*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`};
 const obj=o=>Object.entries(o||{}).map(([k,n])=>({k,n})).sort((a,b)=>b.n-a.n);
-async function render(){let d;try{d=await cargar()}catch(e){return login(clave?"Clave incorrecta o sin conexión":"")}
+let hm="v";let D=null;
+const pc=(a,b)=>b?Math.round(a/b*100)+" %":"—";
+function funnel(f){const st=[["Entraron",f.entraron],["Abrieron una carrera",f.abrieron],["Llegaron al ranking",f.ranking],["Escribieron al WhatsApp",f.whatsapp]],t=f.entraron||0;
+ return `<div class="box" style="margin-top:14px"><h2>Embudo <small>· personas que avanzan paso a paso</small></h2><div class="fun">${st.map(([l,n],i)=>`${i?`<div class="drop">▼ se va el ${st[i-1][1]?Math.round((1-(n||0)/st[i-1][1])*100):0} %</div>`:""}<div class="fs"><span style="font-weight:700">${l}</span><span class="bb"><i style="width:${t?((n||0)/t*100).toFixed(1):0}%"></i></span><span><b>${fmt(n)}</b> <small>${i?pc(n||0,t)+" del total":""}</small></span></div>`).join("")}</div></div>`}
+function heat(c){if(!c.length)return`<p class="empty">Aún no hay datos en este periodo.</p>`;const m={};let mx=1;c.forEach(x=>{const n=hm==="v"?x.v:x.w;m[x.d+"-"+x.h]=n;mx=Math.max(mx,n)});
+ const D7=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],col=hm==="v"?"0,137,74":"37,211,102";
+ return `<div class="heat"><span></span>${Array.from({length:24},(_,h)=>`<em>${h%3===0?h:""}</em>`).join("")}${D7.map((dn,di)=>`<span>${dn}</span>${Array.from({length:24},(_,h)=>{const n=m[(di+1)+"-"+h]||0;return`<i title="${dn} ${h}:00 · ${n}" style="${n?`background:rgba(${col},${(.15+.85*n/mx).toFixed(2)})`:""}"></i>`}).join("")}`).join("")}</div><p class="tip">Más oscuro = más ${hm==="v"?"visitas":"clics a WhatsApp"}. Úsalo para programar anuncios y turnos de asesores.</p>`}
+function ads(a){const tip=`<p class="tip">Para que cada anuncio aparezca aquí, en Meta pon en <b>Parámetros de URL</b>:<br><code>utm_source=facebook&utm_campaign={{campaign.name}}&utm_content={{ad.name}}</code><br>En TikTok: <code>utm_source=tiktok&utm_campaign=__CAMPAIGN_NAME__&utm_content=__CID_NAME__</code></p>`;
+ if(!a.length)return`<p class="empty">Aún no llegan visitas desde anuncios con nombre.</p>`+tip;
+ return `<div class="tw"><table><thead><tr><th>Campaña</th><th>Anuncio</th><th>Red</th><th>Personas</th><th>WhatsApp</th><th>% que escribió</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.c)}</td><td>${esc(x.a)}</td><td>${esc(x.f||"")}</td><td><b>${fmt(x.p)}</b></td><td><b>${fmt(x.w)}</b></td><td>${pc(x.w,x.p)}</td></tr>`).join("")}</tbody></table></div>`+tip}
+function back(r,c){return `<div class="kpis" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><div class="k"><span>Volvieron 2 o más veces</span><b>${fmt(r.vuelven)}</b><span>${pc(r.vuelven||0,r.total)} de todos</span></div><div class="k"><span>De ellos escribieron</span><b>${fmt(r.vuelven_wa)}</b><span>${pc(r.vuelven_wa||0,r.vuelven)}</span></div></div><h2 style="font-size:14px">Lo que miran los que vuelven</h2>`+bars(c)}
+function stages(e,f){const L=["1 · Montón de cartas","2 · Abanico","3 · Top 3","4 · Educación se abre","5 · Final del mazo"],t=f.entraron||0;const arr=L.map((l,i)=>({k:l,n:i===0?t:(e[i+1]||0)}));return bars(arr,x=>x.k,x=>x.n,x=>` <small style="color:var(--mut);font-weight:600">· ${pc(x.n,t)}</small>`)}
+function time(t){const b=t.b||{},arr=Object.entries(b).map(([k,n])=>({k,n}));const md=Math.round(t.mediana||0);
+ return `<div class="k" style="margin-bottom:12px"><span>Tiempo típico (mediana)</span><b>${md>=60?Math.floor(md/60)+" min "+(md%60)+" s":md+" s"}</b></div>`+(arr.some(x=>x.n)?bars(arr):`<p class="empty">Aún no hay datos en este periodo.</p>`)}
+async function render(re=true){let d;if(re||!D){try{D=await cargar()}catch(e){return login(clave?"Clave incorrecta o sin conexión":"")}}d=D;
  const t=d.totales||{},conv=t.personas?(t.personas_whatsapp/t.personas*100).toFixed(1)+" %":"—";
  const pd=d.por_dia||[],mx=Math.max(1,...pd.map(x=>x.personas));
  const ph=d.por_hora||{},mh=Math.max(1,...Object.values(ph));
@@ -95,23 +123,32 @@ async function render(){let d;try{d=await cargar()}catch(e){return login(clave?"
   <div class="k"><span>% que escribió por WhatsApp</span><b>${conv}</b></div>
   <div class="k"><span>Veces compartido</span><b>${fmt(t.compartir)}</b></div>
  </div>
+ ${funnel(d.embudo||{})}
  <div class="grid">
+  <div class="box wide"><h2>¿Qué día y a qué hora? <span class="tg"><button data-hm="v" aria-pressed="${hm==="v"}">Visitas</button><button data-hm="w" aria-pressed="${hm==="w"}">Clics a WhatsApp</button></span></h2>${heat(d.calor||[])}</div>
+  <div class="box wide"><h2>Resultados por anuncio</h2>${ads(d.campanas||[])}</div>
+  <div class="box"><h2>Carrera que estaba viendo al escribir <small>· clics a WhatsApp</small></h2>${bars(d.carrera_whatsapp||[])}</div>
+  <div class="box"><h2>Personas que vuelven</h2>${back(d.recurrentes||{},d.recurrentes_carreras||[])}</div>
   <div class="box wide"><h2>Personas por día <small>· verde oscuro: clics a WhatsApp</small></h2>
    ${pd.length?`<div class="days">${pd.map(x=>`<div class="day"><b>${x.personas}</b><div class="col" style="height:${(x.personas/mx*130).toFixed(0)}px"><i style="height:${(Math.min(x.whatsapp,x.personas)/mx*130).toFixed(0)}px"></i></div><small>${esc(String(x.d).slice(8,10)+"/"+String(x.d).slice(5,7))}</small></div>`).join("")}</div>
    <div class="leg"><span><i style="background:var(--mi)"></i>Personas</span><span><i style="background:var(--g)"></i>Clics a WhatsApp</span></div>`:`<p class="empty">Aún no hay datos en este periodo.</p>`}</div>
+  <div class="box"><h2>¿Hasta dónde bajan en la animación?</h2>${stages(d.etapas||{},d.embudo||{})}</div>
+  <div class="box"><h2>Tiempo en la página</h2>${time(d.tiempo||{})}</div>
   <div class="box"><h2>Carreras más consultadas</h2>${bars((d.carreras||[]).slice(0,15),x=>x.k,x=>x.n,x=>` <small style="color:var(--mut);font-weight:600">· ${fmt(x.p)} pers.</small>`)}</div>
   <div class="box"><h2>Especialidades más consultadas</h2>${bars(d.especialidades||[])}</div>
+  <div class="box"><h2>Lo que escriben en el buscador</h2>${bars(d.busquedas||[],x=>x.k,x=>x.n,x=>x.sin?'<span class="no">sin resultados</span>':"")}</div>
+  <div class="box"><h2>Ciudad <small>· personas</small></h2>${bars(obj(d.ciudades))}</div>
   <div class="box"><h2>¿De dónde llegan? <small>· personas</small></h2>${bars(obj(d.fuentes))}</div>
   <div class="box"><h2>¿De dónde vienen los que escriben? <small>· clics a WhatsApp</small></h2>${bars(obj(d.fuentes_whatsapp))}</div>
   <div class="box"><h2>Dispositivo</h2>${bars(obj(d.dispositivos))}<h2 style="margin-top:16px">Sistema</h2>${bars(obj(d.so))}</div>
-  <div class="box"><h2>Carreras más compartidas</h2>${bars(d.compartidas||[])}</div>
-  <div class="box wide"><h2>Visitas por hora del día</h2><div class="hours">${Array.from({length:24},(_,h)=>`<div title="${h}:00 · ${ph[h]||0}" style="height:${((ph[h]||0)/mh*100).toFixed(0)}%"></div>`).join("")}</div><div class="hl24">${Array.from({length:24},(_,h)=>`<span>${h%3===0?h:""}</span>`).join("")}</div></div>
-  <div class="box wide"><h2>Últimos clics a WhatsApp y compartidos</h2>${(d.ultimos||[]).length?`<table><thead><tr><th>Fecha</th><th>Acción</th><th>Carrera</th><th>Llegó desde</th><th>Disp.</th></tr></thead><tbody>${d.ultimos.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.e==="whatsapp"?'<span class="pill w">WhatsApp</span>':'<span class="pill c">Compartió</span>'}</td><td>${esc(x.c||"—")}</td><td>${esc(x.f||"directo")}</td><td>${esc(x.d||"")}</td></tr>`).join("")}</tbody></table>`:`<p class="empty">Aún no hay clics en este periodo.</p>`}</div>
+  <div class="box"><h2>Carreras más compartidas</h2>${bars(d.compartidas||[])}<p class="tip">Las visitas que llegan por un enlace compartido aparecen como <b>compartido</b> en "¿De dónde llegan?".</p></div>
+  <div class="box wide"><h2>Últimos clics a WhatsApp y compartidos</h2>${(d.ultimos||[]).length?`<div class="tw"><table><thead><tr><th>Fecha</th><th>Acción</th><th>Carrera</th><th>Llegó desde</th><th>Campaña</th><th>Ciudad</th><th>Disp.</th></tr></thead><tbody>${d.ultimos.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.e==="whatsapp"?'<span class="pill w">WhatsApp</span>':'<span class="pill c">Compartió</span>'}</td><td>${esc(x.c||"—")}</td><td>${esc(x.f||"directo")}</td><td>${esc(x.cm||"—")}</td><td>${esc(x.ci||"—")}</td><td>${esc(x.d||"")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Aún no hay clics en este periodo.</p>`}</div>
  </div>
  <p class="foot">Una "persona" es un mismo celular o computadora. Los datos se registran desde el 5 de diciembre de 2026.</p>
  </main>`;
  app.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{dias=+b.dataset.d;render()}));
- document.getElementById("upd").addEventListener("click",render);
+ app.querySelectorAll("[data-hm]").forEach(b=>b.addEventListener("click",()=>{hm=b.dataset.hm;const y=scrollY;render(false).then(()=>scrollTo(0,y))}));
+ document.getElementById("upd").addEventListener("click",()=>render());
  document.getElementById("out").addEventListener("click",()=>{clave="";try{sessionStorage.removeItem("po_clave")}catch(e){}login()})}
 clave?render():login();
 }
